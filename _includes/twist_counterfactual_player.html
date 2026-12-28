@@ -1,0 +1,1639 @@
+<style>
+.twist-widget {
+  --tw-bg: #1a1a1a;
+  --tw-surface: #22252b;
+  --tw-surface-hi: #2b2f37;
+  --tw-border: #363b45;
+  --tw-border-hi: #555c6a;
+  --tw-fg: #f4f4f4;
+  --tw-muted: #9da4b0;
+  --tw-amber: #f0a500;
+  --tw-amber-bg: #2c2414;
+  --tw-teal: #49a0b2;
+  --tw-teal-ink: #97d4e0;
+  --tw-teal-bg: #17272c;
+  --tw-coral: #e06250;
+  --tw-coral-ink: #ffaba0;
+  --tw-coral-bg: #2b1a18;
+  --tw-mono: var(--font-mono, ui-monospace, "SFMono-Regular", Menlo, Consolas, "DejaVu Sans Mono", monospace);
+  --tw-sans: var(--font-body, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif);
+  box-sizing: border-box;
+  container-type: inline-size;
+  container-name: tw;
+  max-width: 820px;
+  width: 100%;
+  margin: 1.5rem auto;
+  border: 1px solid var(--tw-border);
+  border-radius: 6px;
+  background: var(--tw-surface);
+  color: var(--tw-fg);
+  font-family: var(--tw-sans);
+  font-size: 16px;
+  line-height: 1.45;
+  padding: 18px 20px;
+  text-align: left;
+}
+.twist-widget *,
+.twist-widget *::before,
+.twist-widget *::after {
+  box-sizing: border-box;
+}
+.twist-widget .tw-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  border-bottom: 1px solid var(--tw-border);
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+}
+.twist-widget .tw-title {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--tw-fg);
+  font-family: var(--tw-sans);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+.twist-widget .tw-sub {
+  margin: 3px 0 0;
+  padding: 0;
+  font-size: 0.84rem;
+  color: var(--tw-muted);
+  line-height: 1.45;
+}
+.twist-widget .tw-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.twist-widget .tw-pill {
+  appearance: none;
+  -webkit-appearance: none;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  border: 1px solid var(--tw-border);
+  border-radius: 4px;
+  margin: 0;
+  background: var(--tw-bg);
+  color: var(--tw-muted);
+  font-family: var(--tw-sans);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 5px 9px;
+  cursor: pointer;
+  transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+}
+.twist-widget .tw-pill:hover {
+  border-color: var(--tw-border-hi);
+  color: var(--tw-fg);
+}
+.twist-widget .tw-pill.active {
+  border-color: var(--tw-amber);
+  color: var(--tw-fg);
+  background: var(--tw-amber-bg);
+  font-weight: 600;
+}
+.twist-widget .tw-pill .pill-bits {
+  font-family: var(--tw-mono);
+  font-size: 0.71rem;
+  color: var(--tw-amber);
+}
+.twist-widget button:focus-visible,
+.twist-widget input:focus-visible {
+  outline: 2px solid var(--tw-amber);
+  outline-offset: 2px;
+}
+.twist-widget .tw-stage {
+  border: 1px solid var(--tw-border);
+  border-radius: 4px;
+  background: var(--tw-bg);
+  padding: 15px 15px 14px;
+  margin: 0;
+}
+.twist-widget .tw-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+}
+.twist-widget .tw-meta-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  min-width: 0;
+}
+.twist-widget .tw-song {
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--tw-fg);
+  letter-spacing: -0.01em;
+}
+.twist-widget .tw-composer {
+  font-size: 0.82rem;
+  color: var(--tw-muted);
+}
+.twist-widget .tw-tag {
+  font-family: var(--tw-mono);
+  font-size: 0.73rem;
+  letter-spacing: 0.02em;
+  padding: 2px 8px;
+  border: 1px solid var(--tw-border);
+  border-radius: 3px;
+  color: var(--tw-amber);
+  background: var(--tw-surface);
+  white-space: nowrap;
+}
+.twist-widget .tw-chart {
+  display: grid;
+  grid-template-columns: repeat(var(--tw-cols, 5), minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 8px;
+}
+.twist-widget .tw-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+  min-height: 76px;
+  border: 1px solid var(--tw-border);
+  border-radius: 4px;
+  background: var(--tw-surface);
+  padding: 9px 6px;
+  text-align: center;
+  position: relative;
+  transition: border-color 0.12s ease, background 0.12s ease, box-shadow 0.12s ease;
+}
+.twist-widget .tw-cell .cell-role {
+  font-family: var(--tw-mono);
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tw-muted);
+  margin-bottom: 4px;
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.twist-widget .tw-cell .cell-chord {
+  font-family: var(--tw-mono);
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--tw-fg);
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.twist-widget .tw-cell .cell-chord.is-long {
+  font-size: 0.88rem;
+}
+.twist-widget .tw-cell .cell-alt {
+  margin-top: 5px;
+  padding-top: 4px;
+  border-top: 1px dashed var(--tw-border);
+  font-family: var(--tw-mono);
+  font-size: 0.69rem;
+  color: var(--tw-teal-ink);
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.twist-widget .tw-cell.twist-cell {
+  border-color: var(--tw-coral);
+  background: var(--tw-coral-bg);
+}
+.twist-widget .tw-cell.twist-cell .cell-role {
+  color: var(--tw-coral-ink);
+}
+.twist-widget .tw-chart.is-expected .tw-cell.twist-cell {
+  border-color: var(--tw-teal);
+  background: var(--tw-teal-bg);
+}
+.twist-widget .tw-chart.is-expected .tw-cell.twist-cell .cell-role {
+  color: var(--tw-teal-ink);
+}
+.twist-widget .tw-chart.is-expected .tw-cell.twist-cell .cell-alt {
+  color: var(--tw-coral-ink);
+}
+.twist-widget .tw-cell.is-playing {
+  border-color: var(--tw-amber);
+  box-shadow: inset 0 0 0 1px var(--tw-amber);
+  background: #332a19;
+}
+.twist-widget .tw-chart.is-expected .tw-cell.is-playing {
+  border-color: var(--tw-teal);
+  box-shadow: inset 0 0 0 1px var(--tw-teal);
+  background: #1b343b;
+}
+.twist-widget .tw-cell.twist-cell.is-playing {
+  border-color: var(--tw-coral);
+  box-shadow: inset 0 0 0 1px var(--tw-coral);
+  background: #3c211d;
+}
+.twist-widget .tw-chart.is-expected .tw-cell.twist-cell.is-playing {
+  border-color: var(--tw-teal);
+  box-shadow: inset 0 0 0 1px var(--tw-teal);
+  background: #1c3a42;
+}
+.twist-widget .tw-progress-track {
+  width: 100%;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--tw-surface-hi);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.twist-widget .tw-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--tw-amber);
+  transition: background-color 0.15s ease;
+}
+.twist-widget .tw-progress-fill.is-expected {
+  background: var(--tw-teal);
+}
+.twist-widget .tw-progress-fill.is-actual {
+  background: var(--tw-coral);
+}
+.twist-widget .tw-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+.twist-widget .tw-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.twist-widget .tw-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid var(--tw-border);
+  border-radius: 4px;
+  margin: 0;
+  background: var(--tw-surface-hi);
+  color: var(--tw-fg);
+  font-family: var(--tw-sans);
+  font-size: 0.81rem;
+  font-weight: 600;
+  line-height: 1.3;
+  padding: 6px 11px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+}
+.twist-widget .tw-btn:hover:not(:disabled) {
+  background: #353a45;
+  border-color: var(--tw-border-hi);
+}
+.twist-widget .tw-btn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.twist-widget .tw-btn.btn-ab {
+  border-color: var(--tw-amber);
+  background: var(--tw-amber-bg);
+  color: var(--tw-amber);
+}
+.twist-widget .tw-btn.btn-ab:hover:not(:disabled),
+.twist-widget .tw-btn.btn-ab.is-active {
+  background: #3d3017;
+  color: #ffc547;
+}
+.twist-widget .tw-btn.btn-actual {
+  border-color: var(--tw-coral);
+  color: var(--tw-coral-ink);
+}
+.twist-widget .tw-btn.btn-actual:hover:not(:disabled),
+.twist-widget .tw-btn.btn-actual.is-active {
+  background: var(--tw-coral-bg);
+  color: #ffc7bf;
+}
+.twist-widget .tw-btn.btn-expected {
+  border-color: var(--tw-teal);
+  color: var(--tw-teal-ink);
+}
+.twist-widget .tw-btn.btn-expected:hover:not(:disabled),
+.twist-widget .tw-btn.btn-expected.is-active {
+  background: var(--tw-teal-bg);
+  color: #bce6ee;
+}
+.twist-widget .tw-btn.btn-stop {
+  color: var(--tw-muted);
+  font-weight: 500;
+}
+.twist-widget .tw-btn.btn-stop:not(:disabled) {
+  color: var(--tw-fg);
+  border-color: var(--tw-border-hi);
+}
+.twist-widget .tw-right-ctrl {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  font-size: 0.78rem;
+  color: var(--tw-muted);
+}
+.twist-widget .tw-right-ctrl label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  font-family: var(--tw-sans);
+  font-weight: 500;
+  font-size: 0.77rem;
+  color: var(--tw-muted);
+  cursor: pointer;
+}
+.twist-widget .tw-bpm-val {
+  display: inline-block;
+  min-width: 2.3em;
+  text-align: right;
+  font-family: var(--tw-mono);
+  color: var(--tw-fg);
+}
+.twist-widget .tw-right-ctrl input[type="range"] {
+  display: inline-block;
+  width: 82px;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  accent-color: var(--tw-amber);
+  cursor: pointer;
+}
+.twist-widget .tw-right-ctrl input[type="checkbox"] {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  padding: 0;
+  accent-color: var(--tw-amber);
+  cursor: pointer;
+}
+.twist-widget .tw-status-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  min-height: 24px;
+  margin-bottom: 12px;
+}
+.twist-widget .tw-phase {
+  display: inline-block;
+  font-family: var(--tw-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 3px;
+  border: 1px solid var(--tw-border);
+  background: var(--tw-surface);
+  color: var(--tw-muted);
+  white-space: nowrap;
+}
+.twist-widget .tw-phase.is-expected {
+  border-color: var(--tw-teal);
+  background: var(--tw-teal-bg);
+  color: var(--tw-teal-ink);
+}
+.twist-widget .tw-phase.is-actual {
+  border-color: var(--tw-coral);
+  background: var(--tw-coral-bg);
+  color: var(--tw-coral-ink);
+}
+.twist-widget .tw-phase.is-gap {
+  border-color: var(--tw-amber);
+  background: var(--tw-amber-bg);
+  color: var(--tw-amber);
+}
+.twist-widget .tw-status {
+  font-family: var(--tw-mono);
+  font-size: 0.76rem;
+  color: var(--tw-muted);
+  line-height: 1.35;
+}
+.twist-widget .tw-status.is-active {
+  color: var(--tw-fg);
+}
+.twist-widget .tw-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 11px;
+}
+.twist-widget .tw-metric {
+  border: 1px solid var(--tw-border);
+  border-radius: 4px;
+  background: var(--tw-surface);
+  padding: 7px 10px;
+  min-width: 0;
+}
+.twist-widget .tw-metric .m-lbl {
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--tw-muted);
+}
+.twist-widget .tw-metric .m-val {
+  font-family: var(--tw-mono);
+  font-size: 0.94rem;
+  font-weight: 700;
+  margin-top: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.twist-widget .tw-metric .m-val-coral {
+  color: var(--tw-coral-ink);
+}
+.twist-widget .tw-metric .m-val-teal {
+  color: var(--tw-teal);
+}
+.twist-widget .tw-metric .m-val-exp {
+  color: var(--tw-teal-ink);
+}
+.twist-widget .tw-note {
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+  color: #d0d5dd;
+  line-height: 1.55;
+}
+@container tw (max-width: 620px) {
+  .twist-widget .tw-chart[data-cols="6"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .twist-widget .tw-cell .cell-chord {
+    font-size: 0.92rem;
+  }
+  .twist-widget .tw-cell .cell-chord.is-long {
+    font-size: 0.8rem;
+  }
+}
+@container tw (max-width: 500px) {
+  .twist-widget .tw-stage {
+    padding: 12px;
+  }
+  .twist-widget .tw-chart {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .twist-widget .tw-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+@container tw (max-width: 360px) {
+  .twist-widget .tw-picker {
+    gap: 5px;
+  }
+  .twist-widget .tw-pill {
+    font-size: 0.73rem;
+    padding: 4px 7px;
+  }
+  .twist-widget .tw-chart,
+  .twist-widget .tw-chart[data-cols="6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .twist-widget .tw-chart[data-cols="6"] {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 520px) {
+  .twist-widget {
+    padding: 14px 13px;
+  }
+  .twist-widget .tw-stage {
+    padding: 12px;
+  }
+  .twist-widget .tw-chart {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .twist-widget .tw-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 380px) {
+  .twist-widget .tw-chart,
+  .twist-widget .tw-chart[data-cols="6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+</style>
+<div class="twist-widget tex2jax_ignore" id="twist-widget" markdown="0">
+  <div class="tw-header">
+    <div>
+      <div class="tw-title" role="heading" aria-level="3">Actual Chord vs. Model Expectation</div>
+      <p class="tw-sub">Compare each composer's actual chord against what the model expected after the same setup (Rhodes + upright bass).</p>
+    </div>
+  </div>
+  <div class="tw-picker" id="tw-picker" role="group" aria-label="Select a jazz standard"></div>
+  <div class="tw-stage">
+    <div class="tw-meta-row">
+      <div class="tw-meta-title">
+        <span class="tw-song" id="tw-song"></span>
+        <span class="tw-composer" id="tw-composer"></span>
+      </div>
+      <span class="tw-tag" id="tw-tag"></span>
+    </div>
+    <div class="tw-chart" id="tw-chart"></div>
+    <div class="tw-progress-track" aria-hidden="true"><div class="tw-progress-fill" id="tw-progress"></div></div>
+    <div class="tw-controls">
+      <div class="tw-btn-group">
+        <button type="button" class="tw-btn btn-ab" id="btn-ab" aria-pressed="false">⇄ A/B Compare</button>
+        <button type="button" class="tw-btn btn-actual" id="btn-actual" aria-pressed="false">▶ Actual</button>
+        <button type="button" class="tw-btn btn-expected" id="btn-expected" aria-pressed="false">▶ Expected</button>
+        <button type="button" class="tw-btn btn-stop" id="btn-stop" disabled>■ Stop</button>
+      </div>
+      <div class="tw-right-ctrl">
+        <label for="bpm-slider">BPM <span class="tw-bpm-val" id="bpm-val">112</span><input type="range" id="bpm-slider" min="64" max="210" value="112" aria-label="Tempo in beats per minute" /></label>
+        <label for="drums-toggle"><input type="checkbox" id="drums-toggle" checked /> Ride</label>
+      </div>
+    </div>
+    <div class="tw-status-bar">
+      <span class="tw-phase" id="tw-phase">Ready</span>
+      <span class="tw-status" id="tw-status" aria-live="polite">Pick a standard and click A/B Compare to hear Expected then Actual back-to-back.</span>
+    </div>
+    <div class="tw-metrics">
+      <div class="tw-metric">
+        <div class="m-lbl">Chord Surprise</div>
+        <div class="m-val m-val-coral" id="m-surp"></div>
+      </div>
+      <div class="tw-metric">
+        <div class="m-lbl">Key-Center Shift</div>
+        <div class="m-val m-val-teal" id="m-kl"></div>
+      </div>
+      <div class="tw-metric">
+        <div class="m-lbl">Model Expected</div>
+        <div class="m-val m-val-exp" id="m-exp"></div>
+      </div>
+    </div>
+    <p class="tw-note" id="tw-note"></p>
+  </div>
+</div>
+<script>
+(function () {
+  "use strict";
+  // Twelve verified out-of-sample Hall-of-Fame harmonic plot twists from data/processed/hall_of_fame_twists.json
+  // Pitch classes: C=0, Db=1, D=2, Eb=3, E=4, F=5, Gb=6, G=7, Ab=8, A=9, Bb=10, B=11
+  const TWISTS = [
+    {
+      id: "along_came_betty",
+      title: "Along Came Betty",
+      composer: "Benny Golson",
+      bar: 29,
+      bpm: 112,
+      isBridge: false,
+      surp: 20.9964,
+      kl: 1.3031,
+      expectedLabel: "Amaj7",
+      expectedProb: 47,
+      expectedChord: { raw: "Amaj7", root: 9, fam: "maj7" },
+      note: "In the first A section, this exact Bm7 → E7 setup resolved brightly to Amaj7. At bar 29 (five bars into the final A section), Golson repeats the setup word for word, then turns into a dark C half-diminished (Cø7) → F7b13.",
+      chords: [
+        { raw: "Bbm7",   root: 10, fam: "m7",   beats: 4, role: "Setup" },
+        { raw: "Bm7",    root: 11, fam: "m7",   beats: 2, role: "Setup (ii)" },
+        { raw: "E7",     root: 4,  fam: "7",    beats: 2, role: "Promise (V)" },
+        { raw: "Cø7",    root: 0,  fam: "m7b5", beats: 4, role: "Actual", isTwist: true },
+        { raw: "F7b13",  root: 5,  fam: "alt",  beats: 4, role: "Next" }
+      ]
+    },
+    {
+      id: "passion_flower",
+      title: "Passion Flower",
+      composer: "Billy Strayhorn",
+      bar: 17,
+      bpm: 76,
+      isBridge: true,
+      surp: 17.1081,
+      kl: 1.5519,
+      expectedLabel: "Em7",
+      expectedProb: 12,
+      expectedChord: { raw: "Em7", root: 4, fam: "m7" },
+      note: "Strayhorn resolves the A section cleanly onto a lush G6/9 for two full bars, then launches the bridge at bar 17 a pure tritone away on Dbmaj7 before sliding chromatically down.",
+      chords: [
+        { raw: "Eb13",   root: 3,  fam: "7",    beats: 2, role: "Setup" },
+        { raw: "D9",     root: 2,  fam: "7",    beats: 2, role: "Cadence (V)" },
+        { raw: "G6/9",   root: 7,  fam: "69",   beats: 8, role: "Home (I)" },
+        { raw: "Dbmaj7", root: 1,  fam: "maj7", beats: 4, role: "Actual", isTwist: true },
+        { raw: "C9#11",  root: 0,  fam: "7#11", beats: 4, role: "Next" }
+      ]
+    },
+    {
+      id: "lush_life",
+      title: "Lush Life",
+      composer: "Billy Strayhorn",
+      bar: 14,
+      bpm: 72,
+      isBridge: false,
+      surp: 17.2268,
+      kl: 1.3640,
+      expectedLabel: "Gb7",
+      expectedProb: 55,
+      expectedChord: { raw: "Gb7", root: 6, fam: "7" },
+      note: "Written when Strayhorn was a teenager, during the tune's opening rubato verse. After D9#11 → Dbm6 refuses a clean dominant cycle, the harmony turns abruptly into G half-diminished (Gø7) → C7, shifting emotional gravity mid-phrase.",
+      chords: [
+        { raw: "Fm7",    root: 5,  fam: "m7",   beats: 2, role: "Setup" },
+        { raw: "D9#11",  root: 2,  fam: "7#11", beats: 2, role: "Pivot" },
+        { raw: "Dbm6",   root: 1,  fam: "m6",   beats: 4, role: "Promise" },
+        { raw: "Gø7",    root: 7,  fam: "m7b5", beats: 2, role: "Actual", isTwist: true },
+        { raw: "C7",     root: 0,  fam: "7",    beats: 2, role: "Next" }
+      ]
+    },
+    {
+      id: "budo",
+      title: "Budo",
+      composer: "Miles Davis & Bud Powell",
+      bar: 18,
+      bpm: 164,
+      isBridge: false,
+      surp: 16.4367,
+      kl: 0.9999,
+      expectedLabel: "F7",
+      expectedProb: 56,
+      expectedChord: { raw: "F7", root: 5, fam: "7" },
+      note: "After G7b13 resolves neatly into Cm7, your ear is primed for a textbook Cm7 → F7 ii–V. Instead, Powell & Davis jump a tritone into F#m7 → B7, the tritone-sub ii–V for Cm7 → F7.",
+      chords: [
+        { raw: "Abmaj7", root: 8,  fam: "maj7", beats: 2, role: "Setup" },
+        { raw: "G7b13",  root: 7,  fam: "alt",  beats: 2, role: "Cadence" },
+        { raw: "Cm7",    root: 0,  fam: "m7",   beats: 4, role: "Promise (ii)" },
+        { raw: "F#m7",   root: 6,  fam: "m7",   beats: 2, role: "Actual", isTwist: true },
+        { raw: "B7",     root: 11, fam: "7",    beats: 2, role: "Next" }
+      ]
+    },
+    {
+      id: "desafinado",
+      title: "Desafinado",
+      composer: "Antônio Carlos Jobim",
+      bar: 46,
+      bpm: 126,
+      isBridge: false,
+      surp: 13.5502,
+      kl: 1.2403,
+      expectedLabel: "C7",
+      expectedProb: 86,
+      expectedChord: { raw: "C7", root: 0, fam: "7" },
+      note: "Literally titled 'Slightly Out of Tune.' After G7 flips to Gm7, a setup that goes to C7 86% of the time in the Real Book, Jobim shifts downward into Ebm6.",
+      chords: [
+        { raw: "Dm7",   root: 2, fam: "m7", beats: 4, role: "Setup" },
+        { raw: "G7",    root: 7, fam: "7",  beats: 4, role: "Setup" },
+        { raw: "Gm7",   root: 7, fam: "m7", beats: 4, role: "Promise (ii)" },
+        { raw: "Ebm6",  root: 3, fam: "m6", beats: 4, role: "Actual", isTwist: true },
+        { raw: "G7",    root: 7, fam: "7",  beats: 4, role: "Next" }
+      ]
+    },
+    {
+      id: "brilliant_corners",
+      title: "Brilliant Corners",
+      composer: "Thelonious Monk",
+      bar: 3,
+      bpm: 116,
+      isBridge: false,
+      surp: 12.9597,
+      kl: 1.2717,
+      expectedLabel: "Gbmaj7",
+      expectedProb: 46,
+      expectedChord: { raw: "Gbmaj7", root: 6, fam: "maj7" },
+      note: "Right inside the tune's 4-bar intro, Monk states Bbmaj7, leaps to Db7 (a dominant that cries out to resolve down a fifth to Gbmaj7), and deadpans straight back to Bbmaj7 as if nothing happened.",
+      chords: [
+        { raw: "Bbmaj7", root: 10, fam: "maj7", beats: 2, role: "Setup" },
+        { raw: "Db7",    root: 1,  fam: "7",    beats: 4, role: "Promise (V)" },
+        { raw: "Bbmaj7", root: 10, fam: "maj7", beats: 2, role: "Actual", isTwist: true },
+        { raw: "Db7",    root: 1,  fam: "7",    beats: 2, role: "Again" },
+        { raw: "Gb7",    root: 6,  fam: "7",    beats: 2, role: "Next" }
+      ]
+    },
+    {
+      id: "time_remembered",
+      title: "Time Remembered",
+      composer: "Bill Evans",
+      bar: 20,
+      bpm: 96,
+      isBridge: false,
+      surp: 12.2768,
+      kl: 1.6465,
+      expectedLabel: "F7",
+      expectedProb: 51,
+      expectedChord: { raw: "F7", root: 5, fam: "7" },
+      note: "Not a single dominant 7th chord appears in the entire tune. After Am9 → Cm9 sets up an expected F7, Evans drops a tritone into a haunting F#m9.",
+      chords: [
+        { raw: "Ebm9", root: 3,  fam: "m7", beats: 4, role: "Setup" },
+        { raw: "Am9",  root: 9,  fam: "m7", beats: 4, role: "Setup" },
+        { raw: "Cm9",  root: 0,  fam: "m7", beats: 4, role: "Promise" },
+        { raw: "F#m9", root: 6,  fam: "m7", beats: 4, role: "Actual", isTwist: true },
+        { raw: "Bm9",  root: 11, fam: "m7", beats: 4, role: "Next" }
+      ]
+    },
+    {
+      id: "goodbye_pork_pie_hat",
+      title: "Goodbye Pork Pie Hat",
+      composer: "Charles Mingus",
+      bar: 7,
+      bpm: 74,
+      isBridge: false,
+      surp: 12.3977,
+      kl: 0.9892,
+      expectedLabel: "Ebm7",
+      expectedProb: 62,
+      expectedChord: { raw: "Ebm7", root: 3, fam: "m7" },
+      note: "Mingus's elegy for Lester Young moves from Abm7 → B13 into an unmistakable minor ii–V (Fø7 → Bb7alt) begging for Ebm7, then sidesteps into a luminous C13#11.",
+      chords: [
+        { raw: "Abm7",   root: 8,  fam: "m7",   beats: 2, role: "Setup" },
+        { raw: "B13",    root: 11, fam: "7",    beats: 2, role: "Approach" },
+        { raw: "Fø7",    root: 5,  fam: "m7b5", beats: 2, role: "Setup (ii)" },
+        { raw: "Bb7alt", root: 10, fam: "alt",  beats: 2, role: "Promise (V)" },
+        { raw: "C13#11", root: 0,  fam: "7#11", beats: 2, role: "Actual", isTwist: true },
+        { raw: "F13",    root: 5,  fam: "7",    beats: 2, role: "Next" }
+      ]
+    },
+    {
+      id: "ruby_my_dear",
+      title: "Ruby, My Dear",
+      composer: "Thelonious Monk",
+      bar: 7,
+      bpm: 74,
+      isBridge: false,
+      surp: 12.0469,
+      kl: 0.4581,
+      expectedLabel: "Eb7",
+      expectedProb: 69,
+      expectedChord: { raw: "Eb7", root: 3, fam: "7" },
+      note: "At bar 7 (closing the first A section), 69% of jazz charts follow Abmaj7 → Bbm7 with Eb7. Monk sidesteps a half-step higher onto E13, launching an oblique chromatic turnaround (E13 → Bm7 → Bb7) instead.",
+      chords: [
+        { raw: "Eb7b9",  root: 3,  fam: "7",    beats: 2, role: "Setup" },
+        { raw: "Abmaj7", root: 8,  fam: "maj7", beats: 4, role: "Home" },
+        { raw: "Bbm7",   root: 10, fam: "m7",   beats: 2, role: "Promise (ii)" },
+        { raw: "E13",    root: 4,  fam: "7",    beats: 2, role: "Actual", isTwist: true },
+        { raw: "Bm7",    root: 11, fam: "m7",   beats: 2, role: "Turnaround" }
+      ]
+    },
+    {
+      id: "moments_notice",
+      title: "Moment's Notice",
+      composer: "John Coltrane",
+      bar: 5,
+      bpm: 176,
+      isBridge: false,
+      surp: 9.4337,
+      kl: 1.6174,
+      expectedLabel: "Gbmaj7",
+      expectedProb: 47,
+      expectedChord: { raw: "Gbmaj7", root: 6, fam: "maj7" },
+      note: "Coltrane sets up an unmistakable Abm7 → Db7 cadence pointing to Gbmaj7, then sidesteps up a half-step into Dm7 → G7 (launching a chromatic ii–V cascade).",
+      chords: [
+        { raw: "Ebmaj7", root: 3, fam: "maj7", beats: 4, role: "Home" },
+        { raw: "Abm7",   root: 8, fam: "m7",   beats: 2, role: "Setup (ii)" },
+        { raw: "Db7",    root: 1, fam: "7",    beats: 2, role: "Promise (V)" },
+        { raw: "Dm7",    root: 2, fam: "m7",   beats: 2, role: "Actual", isTwist: true },
+        { raw: "G7",     root: 7, fam: "7",    beats: 2, role: "Next" }
+      ]
+    },
+    {
+      id: "giant_steps",
+      title: "Giant Steps",
+      composer: "John Coltrane",
+      bar: 16,
+      bpm: 184,
+      isBridge: false,
+      surp: 8.6703,
+      kl: 2.0159,
+      expectedLabel: "Cm7",
+      expectedProb: 12,
+      expectedChord: { raw: "Cm7", root: 0, fam: "m7" },
+      note: "Biggest key-center jump among iconic standards (2.02 bits): right after Fm7 → Bb7 → Ebmaj7 settles into Eb major, Coltrane jumps straight into C#m7 → F#7 (B major).",
+      chords: [
+        { raw: "Fm7",    root: 5,  fam: "m7",   beats: 2, role: "Setup (ii)" },
+        { raw: "Bb7",    root: 10, fam: "7",    beats: 2, role: "Cadence (V)" },
+        { raw: "Ebmaj7", root: 3,  fam: "maj7", beats: 4, role: "Home (Eb)" },
+        { raw: "C#m7",   root: 1,  fam: "m7",   beats: 2, role: "Key Vault!", isTwist: true },
+        { raw: "F#7",    root: 6,  fam: "7",    beats: 2, role: "To B Major" }
+      ]
+    },
+    {
+      id: "stella_by_starlight",
+      title: "Stella by Starlight",
+      composer: "Victor Young",
+      bar: 15,
+      bpm: 112,
+      isBridge: false,
+      surp: 9.4572,
+      kl: 0.5444,
+      expectedLabel: "A7",
+      expectedProb: 93,
+      expectedChord: { raw: "A7", root: 9, fam: "7" },
+      note: "The highest prior certainty on our list: E half-diminished (Eø7) resolves to A7 in 93% of Real Book contexts. This bar-15 Eø7 → Ebmaj7#11 glide is the chromatic-bass iReal/Sher reharmonization (F → E → Eb → D) of the classic Eø7 → A7 → Aø7 move heard on Miles Davis's 1958 recording.",
+      chords: [
+        { raw: "Eb7",       root: 3, fam: "7",       beats: 2, role: "Setup" },
+        { raw: "Fmaj7",     root: 5, fam: "maj7",    beats: 4, role: "Setup" },
+        { raw: "Eø7",       root: 4, fam: "m7b5",    beats: 4, role: "93% Promise" },
+        { raw: "Ebmaj7#11", root: 3, fam: "maj7#11", beats: 4, role: "Actual", isTwist: true },
+        { raw: "D7b9",      root: 2, fam: "7",       beats: 4, role: "Next" }
+      ]
+    }
+  ];
+  // Canonical Type A intervals exposed for inspection/backwards compatibility
+  const VOICINGS = {
+    maj7:      [4, 7, 11, 14],
+    m7:        [3, 7, 10, 14],
+    "7":       [4, 7, 10, 14],
+    m7b5:      [3, 6, 10, 14],
+    dim7:      [3, 6, 9,  12],
+    "7sus":    [5, 7, 10, 14],
+    m6:        [3, 7, 9,  14],
+    alt:       [4, 8, 10, 13],
+    "maj7#11": [4, 6, 11, 14],
+    "7#11":    [4, 6, 10, 14],
+    "69":      [4, 7, 9,  14]
+  };
+  // Bill Evans rootless Type A and Type B voicing shapes (strictly ascending, zero accidental minor-2nd clusters)
+  const VOICING_SHAPES = {
+    maj7:      [[4, 7, 11, 14], [11, 14, 16, 19]],
+    m7:        [[3, 7, 10, 14], [10, 12, 15, 19]],
+    "7":       [[4, 7, 10, 14], [10, 14, 16, 21]],
+    m7b5:      [[3, 6, 10, 14], [10, 12, 15, 18]],
+    dim7:      [[3, 6, 9,  12], [9,  12, 15, 18]],
+    "7sus":    [[5, 7, 10, 14], [10, 14, 17, 19]],
+    m6:        [[3, 7, 9,  14], [9,  12, 15, 19]],
+    alt:       [[4, 8, 10, 13], [10, 13, 16, 20]],
+    "maj7#11": [[4, 6, 11, 14], [11, 14, 16, 18]],
+    "7#11":    [[4, 6, 10, 14], [10, 14, 16, 18]],
+    "69":      [[4, 7, 9,  14], [9,  14, 16, 19]]
+  };
+  // Walking-bass chord-tone contours (up to 7 steps for 8-beat bars)
+  const BASS_TONES = {
+    maj7:      [0, 4, 7, 9,  7, 4, 2],
+    m7:        [0, 3, 7, 10, 7, 5, 3],
+    "7":       [0, 4, 7, 10, 7, 4, 2],
+    m7b5:      [0, 3, 6, 10, 6, 3, 2],
+    dim7:      [0, 3, 6, 9,  6, 3, 0],
+    "7sus":    [0, 5, 7, 10, 7, 5, 2],
+    m6:        [0, 3, 7, 9,  7, 3, 2],
+    alt:       [0, 4, 8, 10, 8, 4, 1],
+    "maj7#11": [0, 4, 7, 11, 7, 6, 2],
+    "7#11":    [0, 4, 6, 10, 7, 4, 2],
+    "69":      [0, 4, 7, 9,  7, 4, 2]
+  };
+  function voiceLead(prevNotes, root, fam) {
+    const shapes = VOICING_SHAPES[fam] || VOICING_SHAPES.maj7;
+    const targetCenter = prevNotes ? prevNotes.reduce((a, b) => a + b, 0) / prevNotes.length : 64;
+    let best = null;
+    let bestCost = 1e9;
+    for (let s = 0; s < shapes.length; s++) {
+      const shape = shapes[s];
+      for (let baseOct = 36; baseOct <= 60; baseOct += 12) {
+        const notes = shape.map(iv => baseOct + root + iv);
+        const low = notes[0];
+        const high = notes[notes.length - 1];
+        const mean = notes.reduce((a, b) => a + b, 0) / notes.length;
+        if (low < 55 || high > 78 || mean < 59 || mean > 71) continue;
+        let cost = Math.abs(mean - targetCenter) * 0.5;
+        if (prevNotes && prevNotes.length === notes.length) {
+          for (let k = 0; k < notes.length; k++) cost += Math.abs(notes[k] - prevNotes[k]);
+        }
+        if (cost < bestCost) {
+          bestCost = cost;
+          best = notes;
+        }
+      }
+    }
+    if (!best) {
+      best = shapes[0].map(iv => 48 + root + iv);
+      while (best[0] < 55) best = best.map(n => n + 12);
+      while (best[best.length - 1] > 78) best = best.map(n => n - 12);
+    }
+    return best;
+  }
+  function chooseBassRoot(rootPc, prevRoot) {
+    const cands = [36 + rootPc, 48 + rootPc].filter(m => m >= 36 && m <= 49);
+    if (!cands.length) return 36 + rootPc;
+    if (prevRoot === null) return cands[0];
+    let best = cands[0];
+    let bestDist = Math.abs(best - prevRoot);
+    for (let i = 1; i < cands.length; i++) {
+      const d = Math.abs(cands[i] - prevRoot);
+      if (d < bestDist) {
+        bestDist = d;
+        best = cands[i];
+      }
+    }
+    return best;
+  }
+  function buildBassLine(seq) {
+    const roots = [];
+    let prev = null;
+    for (let i = 0; i < seq.length; i++) {
+      prev = chooseBassRoot(seq[i].root, prev);
+      roots.push(prev);
+    }
+    return seq.map((ch, i) => {
+      const r = roots[i];
+      const nextR = i + 1 < seq.length ? roots[i + 1] : r;
+      const nBeats = Math.max(1, Math.round(ch.beats));
+      const tones = BASS_TONES[ch.fam] || BASS_TONES.maj7;
+      const line = [];
+      for (let b = 0; b < nBeats; b++) {
+        let bm;
+        if (b === 0) {
+          bm = r;
+        } else if (b === nBeats - 1 && i + 1 < seq.length) {
+          const step = nextR > r ? -1 : 1;
+          bm = nextR + step;
+          if (bm === r || bm === line[b - 1]) bm = nextR - step;
+        } else {
+          bm = r + tones[b % tones.length];
+        }
+        while (bm > 52) bm -= 12;
+        while (bm < 34) bm += 12;
+        line.push(bm);
+      }
+      return line;
+    });
+  }
+  function midiToHz(m) {
+    return 440 * Math.pow(2, (m - 69) / 12);
+  }
+  function clampBpm(val) {
+    const n = Number(val);
+    if (!Number.isFinite(n)) return 112;
+    return Math.min(210, Math.max(64, Math.round(n)));
+  }
+  // --- Web Audio Engine & Playback State Machine ---
+  let audioCtx = null;
+  let masterInput = null;
+  let masterGain = null;
+  let rideNoiseBuf = null;
+  let activeIdx = 0;
+  let playSessionId = 0;
+  let activeSession = null;
+  let bpmRestartTimer = null;
+  let chartCells = [];
+  let chartTwistIdx = -1;
+  let chartIsExpected = false;
+  function getRoot() {
+    return document.getElementById("twist-widget");
+  }
+  function getEl(id) {
+    const root = getRoot();
+    return (root && root.querySelector("#" + id)) || document.getElementById(id);
+  }
+  function setPhaseAndStatus(phaseText, phaseClass, statusText, isActive) {
+    const p = getEl("tw-phase");
+    const s = getEl("tw-status");
+    if (p) {
+      p.textContent = phaseText;
+      p.className = "tw-phase" + (phaseClass ? " " + phaseClass : "");
+    }
+    if (s) {
+      s.textContent = statusText;
+      s.className = "tw-status" + (isActive ? " is-active" : "");
+    }
+  }
+  function setProgress(pct, modeClass) {
+    const bar = getEl("tw-progress");
+    if (!bar) return;
+    const clamped = Math.max(0, Math.min(100, pct));
+    bar.style.width = clamped.toFixed(1) + "%";
+    bar.className = "tw-progress-fill" + (modeClass ? " " + modeClass : "");
+  }
+  function setModeButtons(activeMode) {
+    const map = { ab: "btn-ab", actual: "btn-actual", expected: "btn-expected" };
+    Object.keys(map).forEach(m => {
+      const btn = getEl(map[m]);
+      if (!btn) return;
+      const on = activeMode === m;
+      btn.classList.toggle("is-active", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    const stopBtn = getEl("btn-stop");
+    if (stopBtn) stopBtn.disabled = !activeMode;
+  }
+  function buildRideBuffer(ctx) {
+    const sr = ctx.sampleRate || 44100;
+    const len = Math.max(64, Math.floor(sr * 0.068));
+    const buf = ctx.createBuffer(1, len, sr);
+    const data = buf.getChannelData(0);
+    const fadeIn = Math.max(1, Math.floor(sr * 0.002));
+    for (let i = 0; i < len; i++) {
+      const att = i < fadeIn ? (i / fadeIn) : 1;
+      const env = att * Math.exp(-i / (len * 0.23));
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    return buf;
+  }
+  async function ensureAudioRunning() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) throw new Error("Web Audio API is not supported in this browser.");
+      audioCtx = new AC();
+      masterGain = audioCtx.createGain();
+      masterGain.gain.setValueAtTime(0.76, audioCtx.currentTime);
+      masterGain.connect(audioCtx.destination);
+      if (typeof audioCtx.createDynamicsCompressor === "function") {
+        const comp = audioCtx.createDynamicsCompressor();
+        comp.threshold.setValueAtTime(-10, audioCtx.currentTime);
+        comp.knee.setValueAtTime(12, audioCtx.currentTime);
+        comp.ratio.setValueAtTime(4, audioCtx.currentTime);
+        comp.attack.setValueAtTime(0.004, audioCtx.currentTime);
+        comp.release.setValueAtTime(0.12, audioCtx.currentTime);
+        comp.connect(masterGain);
+        masterInput = comp;
+      } else {
+        masterInput = masterGain;
+      }
+      rideNoiseBuf = buildRideBuffer(audioCtx);
+    }
+    if (audioCtx.state === "suspended" && typeof audioCtx.resume === "function") {
+      await audioCtx.resume();
+    }
+    return audioCtx;
+  }
+  function trackSource(sess, node) {
+    sess.sources.add(node);
+    node.onended = function () {
+      sess.sources.delete(node);
+    };
+  }
+  function scheduleRhodesChord(sess, notes, startTime, durSec, accent) {
+    const safeDur = Math.max(0.14, durSec);
+    const gainScale = (accent ? 0.155 : 0.118) / notes.length;
+    notes.forEach((midi, idx) => {
+      const freq = midiToHz(midi);
+      const t0 = startTime + idx * 0.01;
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      osc1.type = "sine";
+      osc2.type = "triangle";
+      osc1.frequency.setValueAtTime(freq, t0);
+      osc2.frequency.setValueAtTime(freq * 2, t0);
+      const g1 = audioCtx.createGain();
+      const g2 = audioCtx.createGain();
+      const filt = audioCtx.createBiquadFilter();
+      filt.type = "lowpass";
+      filt.frequency.setValueAtTime(accent ? 2350 : 1700, t0);
+      filt.frequency.exponentialRampToValueAtTime(720, t0 + Math.max(0.2, safeDur));
+      const atk1 = t0 + 0.016;
+      const dec1 = Math.max(atk1 + 0.03, t0 + Math.min(0.42, safeDur * 0.6));
+      const end1 = Math.max(dec1 + 0.04, t0 + safeDur + 0.16);
+      g1.gain.setValueAtTime(0.0001, t0);
+      g1.gain.linearRampToValueAtTime(gainScale, atk1);
+      g1.gain.exponentialRampToValueAtTime(Math.max(0.0002, gainScale * 0.44), dec1);
+      g1.gain.exponentialRampToValueAtTime(0.0001, end1);
+      const atk2 = t0 + 0.009;
+      const end2 = Math.max(atk2 + 0.03, t0 + Math.min(0.2, safeDur * 0.42));
+      g2.gain.setValueAtTime(0.0001, t0);
+      g2.gain.linearRampToValueAtTime(gainScale * (accent ? 0.26 : 0.2), atk2);
+      g2.gain.exponentialRampToValueAtTime(0.0001, end2);
+      osc1.connect(g1);
+      g1.connect(filt);
+      osc2.connect(g2);
+      g2.connect(filt);
+      filt.connect(sess.gainNode);
+      trackSource(sess, osc1);
+      trackSource(sess, osc2);
+      osc1.start(t0);
+      osc2.start(t0);
+      osc1.stop(end1 + 0.04);
+      osc2.stop(end2 + 0.04);
+    });
+  }
+  function scheduleBassNote(sess, midi, startTime, durSec) {
+    const safeDur = Math.max(0.12, durSec);
+    const freq = midiToHz(midi);
+    const osc1 = audioCtx.createOscillator();
+    const osc2 = audioCtx.createOscillator();
+    osc1.type = "triangle";
+    osc2.type = "sine";
+    osc1.frequency.setValueAtTime(freq, startTime);
+    osc2.frequency.setValueAtTime(freq * 2, startTime);
+    const filt = audioCtx.createBiquadFilter();
+    filt.type = "lowpass";
+    filt.frequency.setValueAtTime(640, startTime);
+    filt.frequency.exponentialRampToValueAtTime(210, startTime + Math.max(0.16, safeDur * 0.85));
+    const g1 = audioCtx.createGain();
+    const g2 = audioCtx.createGain();
+    const endAt = startTime + safeDur + 0.07;
+    g1.gain.setValueAtTime(0.0001, startTime);
+    g1.gain.linearRampToValueAtTime(0.28, startTime + 0.014);
+    g1.gain.exponentialRampToValueAtTime(0.0001, endAt);
+    g2.gain.setValueAtTime(0.0001, startTime);
+    g2.gain.linearRampToValueAtTime(0.085, startTime + 0.01);
+    g2.gain.exponentialRampToValueAtTime(0.0001, startTime + Math.min(0.18, safeDur * 0.55));
+    osc1.connect(g1);
+    g1.connect(filt);
+    osc2.connect(g2);
+    g2.connect(filt);
+    filt.connect(sess.gainNode);
+    trackSource(sess, osc1);
+    trackSource(sess, osc2);
+    osc1.start(startTime);
+    osc2.start(startTime);
+    osc1.stop(endAt + 0.04);
+    osc2.stop(endAt + 0.04);
+  }
+  function scheduleRideClick(sess, startTime, vol) {
+    const src = audioCtx.createBufferSource();
+    src.buffer = rideNoiseBuf;
+    const hp = audioCtx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.setValueAtTime(6400, startTime);
+    const g = audioCtx.createGain();
+    g.gain.setValueAtTime(vol, startTime);
+    src.connect(hp);
+    hp.connect(g);
+    g.connect(sess.rideGainNode);
+    trackSource(sess, src);
+    src.start(startTime);
+    src.stop(startTime + 0.075);
+  }
+  function teardownAudioSession(sess, immediateCut) {
+    if (sess.rafId !== null && typeof cancelAnimationFrame === "function") {
+      cancelAnimationFrame(sess.rafId);
+      sess.rafId = null;
+    }
+    if (sess.endTimerId !== null) {
+      clearTimeout(sess.endTimerId);
+      sess.endTimerId = null;
+    }
+    if (!audioCtx) return;
+    const now = audioCtx.currentTime;
+    if (immediateCut && sess.gainNode) {
+      try {
+        const g = sess.gainNode.gain;
+        if (typeof g.cancelScheduledValues === "function") g.cancelScheduledValues(now);
+        const cur = typeof g.value === "number" && Number.isFinite(g.value) ? Math.max(0.0001, g.value) : 1.0;
+        g.setValueAtTime(cur, now);
+        g.linearRampToValueAtTime(0.0001, now + 0.025);
+      } catch (_e) { /* noop */ }
+      const stopAt = now + 0.03;
+      sess.sources.forEach(node => {
+        try { node.stop(stopAt); } catch (_e) { /* already stopped */ }
+      });
+      sess.sources.clear();
+      setTimeout(() => {
+        try { sess.gainNode.disconnect(); } catch (_e) { /* noop */ }
+        try { sess.rideGainNode.disconnect(); } catch (_e) { /* noop */ }
+      }, 60);
+    } else {
+      sess.sources.clear();
+      setTimeout(() => {
+        try { sess.gainNode.disconnect(); } catch (_e) { /* noop */ }
+        try { sess.rideGainNode.disconnect(); } catch (_e) { /* noop */ }
+      }, 260);
+    }
+  }
+  function clearCellHighlights() {
+    for (let i = 0; i < chartCells.length; i++) {
+      chartCells[i].classList.remove("is-playing");
+    }
+  }
+  function stopPlayback(opts) {
+    const cfg = opts || {};
+    const resetStatus = cfg.resetStatus !== false;
+    const resetChart = cfg.resetChart !== false;
+    if (bpmRestartTimer !== null) {
+      clearTimeout(bpmRestartTimer);
+      bpmRestartTimer = null;
+    }
+    playSessionId += 1;
+    if (activeSession) {
+      const prev = activeSession;
+      activeSession = null;
+      teardownAudioSession(prev, true);
+    }
+    clearCellHighlights();
+    setProgress(0, "");
+    setModeButtons(null);
+    if (resetChart) {
+      setChartView(TWISTS[activeIdx], false);
+    }
+    if (resetStatus) {
+      setPhaseAndStatus("Ready", "", "Ready — click A/B Compare to hear Expected then Actual back-to-back.", false);
+    }
+  }
+  function finishSession(sess) {
+    if (activeSession !== sess || playSessionId !== sess.id) return;
+    activeSession = null;
+    teardownAudioSession(sess, false);
+    clearCellHighlights();
+    setProgress(0, "");
+    setModeButtons(null);
+    const tw = TWISTS[sess.twIdx];
+    const twistChord = tw.chords.find(c => c.isTwist);
+    setChartView(tw, false);
+    if (sess.mode === "ab") {
+      setPhaseAndStatus("Done", "", "Finished A/B Compare (" + tw.expectedLabel + " → " + twistChord.raw + ") — click again to replay.", false);
+    } else if (sess.mode === "expected") {
+      setPhaseAndStatus("Done", "", "Finished Expected counterfactual (" + tw.expectedLabel + ") — try Actual or A/B Compare.", false);
+    } else {
+      setPhaseAndStatus("Done", "", "Finished Actual progression (" + twistChord.raw + ") — try Expected or A/B Compare.", false);
+    }
+  }
+  function schedulePass(sess, tw, useExpected, startTime, beatSec, bpm, phaseBadge, phaseClass, statusText) {
+    const seq = tw.chords.map(c => {
+      if (useExpected && c.isTwist) {
+        return { raw: tw.expectedChord.raw, root: tw.expectedChord.root, fam: tw.expectedChord.fam, beats: c.beats, isTwist: true };
+      }
+      return c;
+    });
+    const bassLines = buildBassLine(seq);
+    const totalBeats = seq.reduce((acc, c) => acc + Math.max(1, Math.round(c.beats)), 0);
+    let t = startTime;
+    let prevVoicing = null;
+    let globalBeat = 0;
+    for (let idx = 0; idx < seq.length; idx++) {
+      const ch = seq[idx];
+      const nBeats = Math.max(1, Math.round(ch.beats));
+      const dur = nBeats * beatSec;
+      const voicing = voiceLead(prevVoicing, ch.root, ch.fam);
+      prevVoicing = voicing;
+      // Comping Rhodes piano (sustained on ballads, subtle Charleston re-comp on medium/up 4-beat bars)
+      if (nBeats >= 8) {
+        scheduleRhodesChord(sess, voicing, t, beatSec * 3.85, !!ch.isTwist);
+        scheduleRhodesChord(sess, voicing, t + 4 * beatSec, beatSec * 3.85, false);
+      } else if (nBeats >= 4) {
+        if (bpm < 92) {
+          scheduleRhodesChord(sess, voicing, t, dur * 0.96, !!ch.isTwist);
+        } else {
+          scheduleRhodesChord(sess, voicing, t, beatSec * 2.45, !!ch.isTwist);
+          scheduleRhodesChord(sess, voicing, t + 2.66 * beatSec, beatSec * 1.25, false);
+        }
+      } else {
+        scheduleRhodesChord(sess, voicing, t, dur * 0.94, !!ch.isTwist);
+      }
+      // Walking upright bass + ride cymbal routed through sess.rideGainNode
+      const bLine = bassLines[idx];
+      for (let b = 0; b < nBeats; b++) {
+        const bt = t + b * beatSec;
+        scheduleBassNote(sess, bLine[b], bt, beatSec * 0.9);
+        const isBackbeat = (globalBeat % 2) === 1;
+        scheduleRideClick(sess, bt, isBackbeat ? 0.046 : 0.025);
+        if (isBackbeat && globalBeat < totalBeats - 1) {
+          scheduleRideClick(sess, bt + 0.66 * beatSec, 0.023);
+        }
+        globalBeat += 1;
+      }
+      sess.events.push({
+        kind: "chord",
+        start: t,
+        end: t + dur,
+        chordIdx: idx,
+        useExpected: useExpected,
+        phaseBadge: phaseBadge,
+        phaseClass: phaseClass,
+        progressClass: useExpected ? "is-expected" : "is-actual",
+        statusText: statusText
+      });
+      t += dur;
+    }
+    return t;
+  }
+  function applyVisualState(sess, now) {
+    if (activeSession !== sess || playSessionId !== sess.id) return false;
+    if (now >= sess.endTime) {
+      finishSession(sess);
+      return false;
+    }
+    const span = Math.max(0.01, sess.endTime - sess.startTime);
+    const pct = ((now - sess.startTime) / span) * 100;
+    let activeEv = null;
+    for (let i = 0; i < sess.events.length; i++) {
+      const ev = sess.events[i];
+      if (now >= ev.start && now < ev.end) {
+        activeEv = ev;
+        break;
+      }
+    }
+    if (!activeEv && now < sess.events[0].start) {
+      activeEv = sess.events[0];
+    }
+    if (activeEv) {
+      setProgress(pct, activeEv.progressClass);
+      const evKey = activeEv.kind + "|" + activeEv.useExpected + "|" + activeEv.chordIdx + "|" + activeEv.phaseBadge;
+      if (sess.lastEventKey !== evKey) {
+        sess.lastEventKey = evKey;
+        const tw = TWISTS[sess.twIdx];
+        if (chartIsExpected !== activeEv.useExpected) {
+          setChartView(tw, activeEv.useExpected);
+        }
+        for (let ci = 0; ci < chartCells.length; ci++) {
+          chartCells[ci].classList.toggle("is-playing", activeEv.kind === "chord" && ci === activeEv.chordIdx);
+        }
+        setPhaseAndStatus(activeEv.phaseBadge, activeEv.phaseClass, activeEv.statusText, true);
+      }
+    }
+    return true;
+  }
+  function startVisualLoop(sess) {
+    function tick() {
+      if (activeSession !== sess || playSessionId !== sess.id) return;
+      const keepGoing = applyVisualState(sess, audioCtx.currentTime);
+      if (keepGoing && typeof requestAnimationFrame === "function") {
+        sess.rafId = requestAnimationFrame(tick);
+      }
+    }
+    applyVisualState(sess, audioCtx.currentTime);
+    if (typeof requestAnimationFrame === "function") {
+      sess.rafId = requestAnimationFrame(tick);
+    }
+  }
+  async function playMode(mode) {
+    if (mode !== "ab" && mode !== "actual" && mode !== "expected") return;
+    stopPlayback({ resetStatus: false, resetChart: false });
+    const myId = playSessionId;
+    const twIdx = activeIdx;
+    const tw = TWISTS[twIdx];
+    const twistChord = tw.chords.find(c => c.isTwist);
+    setModeButtons(mode);
+    setPhaseAndStatus("Starting", "", "Starting audio engine...", true);
+    try {
+      await ensureAudioRunning();
+    } catch (_err) {
+      if (myId === playSessionId) {
+        stopPlayback({ resetStatus: false, resetChart: true });
+        setPhaseAndStatus("Audio Error", "is-actual", "Browser blocked or does not support Web Audio playback.", false);
+      }
+      return;
+    }
+    // Abort cleanly if Stop, tune change, or another Play occurred while audioCtx.resume() was pending
+    if (myId !== playSessionId || activeIdx !== twIdx) return;
+    const slider = getEl("bpm-slider");
+    const drumsToggle = getEl("drums-toggle");
+    const bpm = clampBpm(slider ? slider.value : tw.bpm);
+    const rideOn = drumsToggle ? !!drumsToggle.checked : true;
+    const beatSec = 60.0 / bpm;
+    const now = audioCtx.currentTime;
+    const startBase = now + 0.05;
+    const gainNode = audioCtx.createGain();
+    gainNode.gain.setValueAtTime(0.0001, now);
+    gainNode.gain.linearRampToValueAtTime(1.0, now + 0.014);
+    gainNode.connect(masterInput);
+    const rideGainNode = audioCtx.createGain();
+    rideGainNode.gain.setValueAtTime(rideOn ? 1.0 : 0.0, now);
+    rideGainNode.connect(gainNode);
+    const sess = {
+      id: myId,
+      mode: mode,
+      twIdx: twIdx,
+      bpm: bpm,
+      gainNode: gainNode,
+      rideGainNode: rideGainNode,
+      sources: new Set(),
+      events: [],
+      startTime: startBase,
+      endTime: startBase,
+      rafId: null,
+      endTimerId: null,
+      lastEventKey: ""
+    };
+    activeSession = sess;
+    if (mode === "actual") {
+      sess.endTime = schedulePass(
+        sess, tw, false, startBase, beatSec, bpm,
+        "Actual", "is-actual",
+        "Playing Actual progression (" + tw.title + " · " + twistChord.raw + ")"
+      );
+    } else if (mode === "expected") {
+      sess.endTime = schedulePass(
+        sess, tw, true, startBase, beatSec, bpm,
+        "Expected", "is-expected",
+        "Playing Expected counterfactual (" + tw.expectedLabel + " instead of " + twistChord.raw + ")"
+      );
+    } else {
+      const pass1End = schedulePass(
+        sess, tw, true, startBase, beatSec, bpm,
+        "1/2 · Expected", "is-expected",
+        "Pass 1 of 2 — Expected counterfactual (" + tw.expectedLabel + ")"
+      );
+      const gap = Math.max(0.75, Math.min(1.25, beatSec * 1.5));
+      const pass2Start = pass1End + gap;
+      sess.events.push({
+        kind: "gap",
+        start: pass1End,
+        end: pass2Start,
+        chordIdx: -1,
+        useExpected: false,
+        phaseBadge: "Next · Actual",
+        phaseClass: "is-gap",
+        progressClass: "",
+        statusText: "Now listen for composer's Actual twist (" + twistChord.raw + ")..."
+      });
+      sess.endTime = schedulePass(
+        sess, tw, false, pass2Start, beatSec, bpm,
+        "2/2 · Actual", "is-actual",
+        "Pass 2 of 2 — Actual twist (" + twistChord.raw + ")"
+      );
+    }
+    startVisualLoop(sess);
+    const safetyMs = Math.max(80, Math.ceil((sess.endTime - now + 0.16) * 1000));
+    sess.endTimerId = setTimeout(() => {
+      if (activeSession === sess && playSessionId === sess.id) {
+        finishSession(sess);
+      }
+    }, safetyMs);
+  }
+  function buildChartDom(tw) {
+    const el = getEl("tw-chart");
+    if (!el) return;
+    const count = tw.chords.length;
+    el.setAttribute("data-cols", String(count));
+    if (el.style && typeof el.style.setProperty === "function") {
+      el.style.setProperty("--tw-cols", String(count));
+    }
+    el.innerHTML = "";
+    chartCells = [];
+    chartTwistIdx = -1;
+    tw.chords.forEach((c, idx) => {
+      const cell = document.createElement("div");
+      cell.className = "tw-cell" + (c.isTwist ? " twist-cell" : "");
+      const roleEl = document.createElement("div");
+      roleEl.className = "cell-role";
+      const chordEl = document.createElement("div");
+      chordEl.className = "cell-chord";
+      cell.appendChild(roleEl);
+      cell.appendChild(chordEl);
+      if (c.isTwist) {
+        chartTwistIdx = idx;
+        const altEl = document.createElement("div");
+        altEl.className = "cell-alt";
+        cell.appendChild(altEl);
+      } else {
+        roleEl.textContent = c.role;
+        chordEl.textContent = c.raw;
+        chordEl.classList.toggle("is-long", c.raw.length >= 8);
+      }
+      el.appendChild(cell);
+      chartCells.push(cell);
+    });
+    setChartView(tw, false);
+  }
+  function setChartView(tw, showExpectedActive) {
+    const el = getEl("tw-chart");
+    chartIsExpected = !!showExpectedActive;
+    if (el) el.classList.toggle("is-expected", chartIsExpected);
+    if (chartTwistIdx < 0 || !chartCells[chartTwistIdx]) return;
+    const c = tw.chords[chartTwistIdx];
+    const cell = chartCells[chartTwistIdx];
+    const roleEl = cell.querySelector(".cell-role");
+    const chordEl = cell.querySelector(".cell-chord");
+    const altEl = cell.querySelector(".cell-alt");
+    const displayChord = chartIsExpected ? tw.expectedLabel : c.raw;
+    if (roleEl) roleEl.textContent = chartIsExpected ? ("Expected (" + tw.expectedProb + "%)") : c.role;
+    if (chordEl) {
+      chordEl.textContent = displayChord;
+      chordEl.classList.toggle("is-long", displayChord.length >= 8);
+    }
+    if (altEl) {
+      altEl.textContent = chartIsExpected
+        ? ("Actual: " + c.raw)
+        : ("Exp: " + tw.expectedLabel + " (" + tw.expectedProb + "%)");
+    }
+  }
+  function selectTwist(idx) {
+    if (idx < 0 || idx >= TWISTS.length) return;
+    stopPlayback({ resetStatus: false, resetChart: false });
+    activeIdx = idx;
+    const tw = TWISTS[idx];
+    const root = getRoot();
+    if (root) {
+      root.querySelectorAll(".tw-pill").forEach((b, i) => {
+        const on = i === idx;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-pressed", on ? "true" : "false");
+      });
+    }
+    getEl("tw-song").textContent = tw.title;
+    getEl("tw-composer").textContent = tw.composer + " · Bar " + tw.bar;
+    getEl("tw-tag").textContent = (tw.surp + tw.kl).toFixed(1) + " bits total";
+    const slider = getEl("bpm-slider");
+    if (slider) slider.value = String(tw.bpm);
+    getEl("bpm-val").textContent = String(tw.bpm);
+    getEl("m-surp").textContent = tw.surp.toFixed(1) + " bits";
+    getEl("m-kl").textContent = tw.kl.toFixed(2) + " bits";
+    getEl("m-exp").textContent = tw.expectedLabel + " (" + tw.expectedProb + "%)";
+    getEl("tw-note").textContent = tw.note;
+    buildChartDom(tw);
+    setPhaseAndStatus("Ready", "", "Click A/B Compare to hear Expected (" + tw.expectedLabel + ") then Actual (" + tw.chords.find(c => c.isTwist).raw + ").", false);
+  }
+  function handleBpmUpdate(newVal, immediate) {
+    const bpm = clampBpm(newVal);
+    getEl("bpm-val").textContent = String(bpm);
+    if (bpmRestartTimer !== null) {
+      clearTimeout(bpmRestartTimer);
+      bpmRestartTimer = null;
+    }
+    if (!activeSession || activeSession.bpm === bpm) return;
+    const resumeMode = activeSession.mode;
+    if (immediate) {
+      playMode(resumeMode);
+    } else {
+      bpmRestartTimer = setTimeout(() => {
+        bpmRestartTimer = null;
+        if (activeSession && activeSession.bpm !== bpm) {
+          playMode(activeSession.mode);
+        }
+      }, 140);
+    }
+  }
+  function handleRideToggle(enabled) {
+    if (!activeSession || !activeSession.rideGainNode || !audioCtx) return;
+    const now = audioCtx.currentTime;
+    const g = activeSession.rideGainNode.gain;
+    try {
+      if (typeof g.cancelScheduledValues === "function") g.cancelScheduledValues(now);
+      const cur = typeof g.value === "number" && Number.isFinite(g.value) ? g.value : (enabled ? 0.0 : 1.0);
+      g.setValueAtTime(cur, now);
+      g.linearRampToValueAtTime(enabled ? 1.0 : 0.0, now + 0.02);
+    } catch (_e) {
+      g.value = enabled ? 1.0 : 0.0;
+    }
+  }
+  function init() {
+    const root = getRoot();
+    if (!root || root.dataset.twInit === "1") return;
+    root.dataset.twInit = "1";
+    const picker = getEl("tw-picker");
+    picker.innerHTML = "";
+    TWISTS.forEach((tw, i) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "tw-pill";
+      btn.setAttribute("aria-pressed", "false");
+      const titleSpan = document.createElement("span");
+      titleSpan.textContent = tw.title;
+      const bitsSpan = document.createElement("span");
+      bitsSpan.className = "pill-bits";
+      bitsSpan.textContent = (tw.surp + tw.kl).toFixed(1) + "b";
+      btn.appendChild(titleSpan);
+      btn.appendChild(bitsSpan);
+      btn.addEventListener("click", () => selectTwist(i));
+      picker.appendChild(btn);
+    });
+    getEl("btn-actual").addEventListener("click", () => playMode("actual"));
+    getEl("btn-expected").addEventListener("click", () => playMode("expected"));
+    getEl("btn-ab").addEventListener("click", () => playMode("ab"));
+    getEl("btn-stop").addEventListener("click", () => stopPlayback());
+    const slider = getEl("bpm-slider");
+    slider.addEventListener("input", e => handleBpmUpdate(e.target.value, false));
+    slider.addEventListener("change", e => handleBpmUpdate(e.target.value, true));
+    const drumsToggle = getEl("drums-toggle");
+    drumsToggle.addEventListener("change", e => handleRideToggle(!!e.target.checked));
+    root.addEventListener("keydown", e => {
+      if (e.key === "Escape" && activeSession) stopPlayback();
+    });
+    window.addEventListener("pagehide", () => stopPlayback());
+    selectTwist(0);
+  }
+  // Expose verification hook for automated tests
+  window.__TWIST_PLAYER__ = {
+    TWISTS: TWISTS,
+    VOICINGS: VOICINGS,
+    BASS_TONES: BASS_TONES,
+    voiceLead: voiceLead,
+    buildBassLine: buildBassLine,
+    selectTwist: selectTwist,
+    playMode: playMode,
+    stopPlayback: stopPlayback,
+    getState: function () {
+      return {
+        activeIdx: activeIdx,
+        playSessionId: playSessionId,
+        isPlaying: !!activeSession,
+        mode: activeSession ? activeSession.mode : null,
+        bpm: activeSession ? activeSession.bpm : clampBpm(getEl("bpm-slider").value),
+        activeSources: activeSession ? activeSession.sources.size : 0,
+        chartIsExpected: chartIsExpected
+      };
+    },
+    syncNow: function () {
+      if (activeSession && audioCtx) applyVisualState(activeSession, audioCtx.currentTime);
+    }
+  };
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
